@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+# never commit live data, accounts or one-time setup links
+data/
+dist/data/
+**/admin_setup.php
+admin-setup-link.txt
+*.zip

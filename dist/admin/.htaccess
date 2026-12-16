@@ -1,0 +1,9 @@
+# the admin page itself is never cached, so panel updates show up straight away
+<Files "index.html">
+<IfModule mod_expires.c>
+ExpiresActive Off
+</IfModule>
+<IfModule mod_headers.c>
+Header always set Cache-Control "no-store"
+</IfModule>
+</Files>

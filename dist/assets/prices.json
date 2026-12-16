@@ -1,0 +1,28 @@
+{
+  "_note": "PLACEHOLDER PRICE RANGES. Only the fees block comes from the company's published prices. Replace every min/max below with Reliable Source's real numbers before this goes live.",
+  "fees": {"diagnosis": 100, "afterHours": 250, "firstTimeLabourDiscount": 0.10},
+  "services": [
+    {"id":"drain","name":"Drain Snaking & Repairs","blurb":"A clogged, slow or backed-up drain","question":"Which drain is the problem?",
+     "options":[{"id":"sink","label":"Kitchen or bathroom sink","min":180,"max":320},{"id":"tub","label":"Tub or shower","min":180,"max":320},{"id":"toilet","label":"Toilet","min":180,"max":340},{"id":"floor","label":"Basement floor drain","min":240,"max":420},{"id":"main","label":"Main sewer line","hint":"Several fixtures backing up at once","min":350,"max":650}],
+     "addons":[{"id":"repair","label":"A pipe, trap or fitting also needs repair","short":"Pipe or trap repair","min":150,"max":450}],
+     "note":"If the cause is not clear, a camera inspection can be added."},
+    {"id":"camera","name":"Camera & Locating Services","blurb":"See inside the line and find the spot","question":"What do you need inspected?",
+     "options":[{"id":"line","label":"One drain or sewer line","min":200,"max":380},{"id":"home","label":"Full home inspection","hint":"For example before buying or renovating","min":300,"max":550}],
+     "addons":[{"id":"locate","label":"Locate and mark the problem spot","short":"Locating","min":120,"max":250}],"diagnosis":false},
+    {"id":"hydro","name":"Hydro-Jetting Services","blurb":"Grease, scale or roots that keep coming back","question":"Which line needs jetting?",
+     "options":[{"id":"branch","label":"Kitchen or branch line","min":380,"max":650},{"id":"main","label":"Residential main line","min":550,"max":950},{"id":"commercial","label":"Commercial or restaurant line","min":750,"max":1600}],
+     "addons":[],"note":"The line is checked by camera before jetting."},
+    {"id":"rough","name":"Rough-In & Finishing","blurb":"Renovations, basements and new fixtures","question":"What is the project?",
+     "options":[{"id":"fixture","label":"Move or add a single fixture","min":450,"max":950,"per":"Number of fixtures"},{"id":"bath","label":"3-piece bathroom rough-in","min":2600,"max":4800},{"id":"basement","label":"Basement bathroom, including underground drains","min":4200,"max":7800},{"id":"kitchen","label":"Kitchen rough-in","min":1300,"max":2600},{"id":"laundry","label":"Laundry room","min":700,"max":1500}],
+     "addons":[{"id":"finish","label":"Install and connect the fixtures (finishing)","short":"Fixture finishing","min":650,"max":1400}],"diagnosis":false},
+    {"id":"custom","name":"Custom Homes","blurb":"Complete plumbing for a new build","question":"Tell us about the build",
+     "options":[{"id":"new","label":"New custom home","quote":true},{"id":"addition","label":"Addition or extra storey","quote":true}],"addons":[],"diagnosis":false,
+     "note":"Custom homes are priced from your drawings and fixture schedule."},
+    {"id":"backflow","name":"Backflow Prevention Testing","blurb":"Annual device testing and reports","question":"What do you need?",
+     "options":[{"id":"test","label":"Annual device test","min":150,"max":260,"per":"Number of devices"},{"id":"repair","label":"Test and repair a failed device","min":350,"max":900,"per":"Number of devices"}],
+     "addons":[],"diagnosis":false},
+    {"id":"emergency","name":"24 HR Emergency Services","blurb":"It cannot wait","question":"What is happening?",
+     "options":[{"id":"burst","label":"Burst or leaking pipe","min":250,"max":700},{"id":"backup","label":"Sewer or drain backup","min":350,"max":750},{"id":"heater","label":"No hot water","min":200,"max":600},{"id":"other","label":"Something else","min":150,"max":700}],
+     "addons":[],"note":"For anything urgent, call 289-233-7221 now and do not wait for a form."}
+  ]
+}
