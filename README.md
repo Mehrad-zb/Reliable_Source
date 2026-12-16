@@ -16,10 +16,12 @@ Staging address: https://reliable.satingraphic.ca
 | `src/admin/` | Admin panel (single-page app). |
 | `src/test.py`, `src/test_admin.py` | Browser tests (Playwright) for the public site and the admin panel. |
 | `dist/` | Last built copy of the site, without photos, hero video frames or data. |
+| `media/hero/`, `media/hero-hd/` | The 81 frames of the wolf hero animation, in standard and high resolution. On the host they sit in `/hero` and `/hero-hd`. |
+| `media/video/wolf2.mp4` | The original hero video the frames were cut from. |
 
 ## Not in this repository
 
-- Photos (`/img`), hero video frames (`/hero`, `/hero-hd`) — they live on the host only.
+- Photos (`/img`) — they live on the host only for now.
 - Everything under `/data`: admin accounts, customer accounts, requests, quotes, invoices, reports, website-editor changes.
 - One-time admin setup links.
 
