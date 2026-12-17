@@ -845,7 +845,7 @@ ServerSignature Off
 
 <IfModule mod_rewrite.c>
 RewriteEngine On
-# always HTTPS
+@@HOST@@# always HTTPS
 RewriteCond %{HTTPS} !=on
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
 # one address per page: /index.html and /page/index.html go to the folder address
@@ -855,6 +855,7 @@ RewriteRule ^(.*/)?index\\.html$ /$1 [R=301,L]
 RewriteRule ^services/new-plumbing-installations/?$ /services/plumbing-rough-ins/ [R=301,L]
 RewriteRule ^contact-us/?$ /contact/ [R=301,L]
 RewriteRule ^blog/?$ /blogs/ [R=301,L]
+@@OLD@@
 # private folders, hidden files, and no scripts outside /api
 RewriteRule ^data(/|$) - [F,L]
 RewriteRule ^api/((config|lib|admin_setup|editor)\\.php|.*\\.json)$ - [F,L]
@@ -951,7 +952,16 @@ def _main():
     build_account(); build_404()
     json.dump({'build': hashlib.sha1(json.dumps(EDIT_BASE, sort_keys=True).encode()).hexdigest()[:12] + '-' + V, 'pages': EDIT_BASE}, open(OUT + '/api/edit_base.json', 'w'), ensure_ascii=False)
     os.makedirs(OUT + '/img/u', exist_ok=True); open(OUT + '/img/u/index.html', 'w').write('')
-    open(OUT + '/.htaccess', 'w').write(HTACCESS)
+    import redirects
+    _existing = {d for d in os.listdir(OUT)}
+    _old, _map = redirects.rules(_existing)
+    _host = '# certificate checks pass straight through\nRewriteRule ^\\.well-known/ - [L]\n# one address: www goes to the bare domain\nRewriteCond %{HTTP_HOST} ^www\\.(.+)$ [NC]\nRewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]\n'
+    if '--redirect-staging' in sys.argv:
+        _host += '# the old test address now points at the real domain\nRewriteCond %{HTTP_HOST} ^reliable\\.satingraphic\\.ca$ [NC]\nRewriteRule ^ ' + DOMAIN + '%{REQUEST_URI} [R=301,L]\n'
+    HTACCESS2 = HTACCESS.replace('@@OLD@@', _old).replace('@@HOST@@', _host)
+    for _t in set(_map.values()):
+        assert os.path.exists(OUT + _t + 'index.html'), _t
+    open(OUT + '/.htaccess', 'w').write(HTACCESS2)
     if STAGING:
         open(OUT + '/robots.txt', 'w').write('User-agent: *\nDisallow: /\n')
     else:

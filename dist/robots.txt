@@ -4,4 +4,4 @@ Disallow: /api/
 Disallow: /data/
 Disallow: /admin/
 
-Sitemap: https://reliable.satingraphic.ca/sitemap.xml
+Sitemap: https://reliablesourceplumbing.ca/sitemap.xml
